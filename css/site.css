@@ -517,26 +517,8 @@ button:hover .roll>span {
     transition: opacity .3s;
 }
 
-.hdr-nav a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -5px;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform .55s var(--ease);
-}
-
 .hdr-nav a:hover {
     opacity: 1;
-}
-
-.hdr-nav a:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
 }
 
 @media (min-width: 1024px) {
@@ -1047,6 +1029,7 @@ button:hover .roll>span {
 }
 
 @media (min-width: 900px) {
+
     .hf-3,
     .hf-4 {
         display: block;
@@ -2898,7 +2881,8 @@ button:hover .roll>span {
 /* ==========================================================================
    Телефон и планшет: лёгкий режим (без закрепления и покадровых сцен)
    ========================================================================== */
-@media (max-width: 899px), (hover: none) {
+@media (max-width: 899px),
+(hover: none) {
     .hero {
         height: auto;
     }
