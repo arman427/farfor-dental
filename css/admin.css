@@ -253,3 +253,26 @@ svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; s
 @keyframes toastOut { to { opacity: 0; transform: translateY(-8px); } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- телефон: ничего не вылезает за экран ---------- */
+.app { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .app { grid-template-columns: 248px minmax(0, 1fr); } }
+.cat, .cat-head, .items, .item, .doc, .panel { min-width: 0; }
+.cat-name, .cell-in, .inp input { min-width: 0; width: 100%; }
+@media (max-width: 599px) {
+  .main { padding: 16px 14px 110px; }
+  .vh { margin-bottom: 20px; }
+  .cat { padding: 14px; }
+  .cat-head { gap: 6px; }
+  .cat-num { width: 22px; flex: none; }
+  .cat-name { font-size: 19px; padding: 0 8px; }
+  .item { grid-template-columns: minmax(0, 1fr) 34px; }
+  .side { padding: 10px 14px; }
+  .side-bottom a { font-size: 0; gap: 0; padding: 0 8px; }
+  .side-bottom a svg, .side-bottom button svg { width: 20px; height: 20px; }
+  .side-bottom button { font-size: 0; gap: 0; padding: 0 8px; }
+  .toasts { left: 12px; right: 12px; top: auto; bottom: calc(96px + env(safe-area-inset-bottom)); justify-items: stretch; }
+  .toast { max-width: none; }
+  .docs { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 16px; }
+}

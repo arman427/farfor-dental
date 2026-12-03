@@ -13,6 +13,9 @@
   var root = document.documentElement;
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // телефон/планшет: без закреплённого hero, параллакса и инерционного скролла — иначе лагает
+  var LITE = window.matchMedia('(max-width: 899px), (hover: none)').matches;
+  if (LITE) root.classList.add('lite');
   var S = window.Farfor;
   var vw = window.innerWidth, vh = window.innerHeight;
 
@@ -36,8 +39,7 @@
         return '<div><dt>' + esc(h[0]) + '</dt><dd>' + esc(h[1]) + '</dd></div>';
       }).join('');
     }
-    var mapLink = $('[data-map-link]');
-    if (mapLink) mapLink.href = 'https://yandex.ru/maps/?rtext=~' + s.lat + ',' + s.lon + '&rtt=auto';
+    $$('[data-map-link]').forEach(function (mapLink) { mapLink.href = 'https://yandex.ru/maps/?rtext=~' + s.lat + ',' + s.lon + '&rtt=auto'; });
   }
 
   /* Услуги и цены: вкладки-направления, справа фото, описание и подуслуги с ценами */
@@ -217,22 +219,25 @@
   var stepDims = stepIns.map(function (el) { var d = document.createElement('span'); d.className = 'step-dim'; el.appendChild(d); return d; });
   var mbar = $('[data-mbar]'), cta = $('#appointment'), ftr = $('.ftr');
 
-  var lastY = -1, lastHdrY = 0, heroE = 0;
+  var lastY = -1, lastHdrY = 0, heroE = 0, heroDone = false;
   var speedEls = [], parEls = [];
   // положение мыши для параллакса карточек в hero (−0.5…0.5, сглажено)
   var pmx = 0, pmy = 0, smx = 0, smy = 0;
 
   function measure() {
     vw = window.innerWidth; vh = window.innerHeight;
-    speedEls = $$('[data-speed]');
-    parEls = $$('[data-par]');
+    speedEls = LITE ? [] : $$('[data-speed]');
+    parEls = LITE ? [] : $$('[data-par]');
+    heroDone = false;
     lastY = -1;
   }
 
   function heroScene() {
     if (!hero) return;
+    if (LITE && heroDone) return;   // на телефоне окно рисуем один раз, без привязки к скроллу
+    heroDone = true;
     var r = hero.getBoundingClientRect();
-    var p = RM ? 1 : clamp(-r.top / Math.max(1, r.height - vh));
+    var p = LITE ? 0 : RM ? 1 : clamp(-r.top / Math.max(1, r.height - vh));
     var e = easeInOut(clamp(p / 0.7));
     heroE = e;
     var W = heroStage.clientWidth, H = heroStage.clientHeight, mob = W < 700;
@@ -286,7 +291,7 @@
   }
 
   function stepsScene() {
-    if (RM) return;
+    if (RM || LITE) return;
     for (var i = 0; i < steps.length - 1; i++) {
       var sr = steps[i].getBoundingClientRect(), nr = steps[i + 1].getBoundingClientRect();
       var t = clamp(1 - (nr.top - sr.top) / Math.max(1, sr.height));
@@ -343,7 +348,7 @@
     var c = cta.getBoundingClientRect(), f = ftr.getBoundingClientRect();
     var nearForm = c.top < vh && c.bottom > 0;
     var nearFoot = f.top < vh;
-    mbar.classList.toggle('show', y > vh * 1.2 && !nearForm && !nearFoot && !root.classList.contains('menu-open'));
+    mbar.classList.toggle('show', y > vh * (LITE ? 0.6 : 1.2) && !nearForm && !nearFoot && !root.classList.contains('menu-open'));
   }
 
   function frame() {
@@ -363,7 +368,7 @@
      ------------------------------------------------------------------ */
   var lenis = null;
   function initLenis() {
-    if (RM || !window.Lenis) return;
+    if (RM || LITE || !window.Lenis) return;
     lenis = new window.Lenis({ lerp: 0.095, wheelMultiplier: 1, smoothWheel: true });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
@@ -573,7 +578,7 @@
       f.src = 'https://yandex.ru/map-widget/v1/?ll=' + s.lon + '%2C' + s.lat + '&z=16&pt=' + s.lon + '%2C' + s.lat + ',pm2blm';
       f.addEventListener('load', function () { map.classList.add('loaded'); });
       map.appendChild(f);
-    }, { rootMargin: '400px 0px' });
+    }, { rootMargin: '2200px 0px' });   // начинаем грузить заранее — виджет тяжёлый
     mio.observe(map);
   }
 

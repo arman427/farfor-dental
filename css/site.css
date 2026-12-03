@@ -2647,15 +2647,50 @@ button:hover .roll>span {
     width: 100%;
     height: 100%;
     border: 0;
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+.ct-map.loaded iframe {
+    opacity: 1;
 }
 
 .ct-map-ph {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
     color: var(--muted);
     font-size: 14px;
+    transition: opacity .4s ease;
+}
+
+.ct-map-ph a {
+    color: var(--accent);
+    border-bottom: 1px solid currentColor;
+}
+
+.ct-spin {
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: ctSpin .8s linear infinite;
+}
+
+@keyframes ctSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.ct-map.loaded .ct-map-ph {
+    opacity: 0;
+    pointer-events: none;
 }
 
 /* ==========================================================================
@@ -2852,6 +2887,115 @@ button:hover .roll>span {
 
 .cursor.on span {
     transform: scale(1);
+}
+
+/* ==========================================================================
+   Телефон и планшет: лёгкий режим (без закрепления и покадровых сцен)
+   ========================================================================== */
+@media (max-width: 899px), (hover: none) {
+    .hero {
+        height: auto;
+    }
+
+    .hero-stage {
+        position: relative;
+        height: 100svh;
+        min-height: 560px;
+    }
+
+    .hero-media {
+        will-change: auto;
+    }
+
+    .hero-media img {
+        will-change: auto;
+    }
+
+    .hero-orbits {
+        transform: none !important;
+    }
+
+    .hf,
+    .hero-line {
+        will-change: auto;
+    }
+
+    /* парящие карточки: без бесконечной анимации и тяжёлых теней */
+    .hf-in {
+        animation: none;
+    }
+
+    .hf-img {
+        box-shadow: 0 8px 18px -10px rgba(22, 32, 90, .35);
+    }
+
+    .hf-cap {
+        box-shadow: none;
+    }
+
+    .hero-progress {
+        display: none;
+    }
+
+    /* размытие под шапкой при скролле — самая дорогая вещь на телефоне */
+    .hdr.is-solid {
+        background: rgba(242, 239, 233, .97);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .ba-knob,
+    .ba-tag,
+    .dr-book {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .ba-knob {
+        background: rgba(255, 255, 255, .95);
+    }
+
+    .ba-tag {
+        background: rgba(19, 19, 18, .7);
+    }
+
+    .dr-book {
+        background: rgba(248, 246, 242, .97);
+    }
+
+    /* фото открываются без «шторки» и масштаба — просто проявляются */
+    .js .reveal-img,
+    .js .reveal-img.in {
+        clip-path: none;
+        transition: opacity .6s ease;
+    }
+
+    .js .reveal-img {
+        opacity: 0;
+    }
+
+    .js .reveal-img.in {
+        opacity: 1;
+    }
+
+    .js .reveal-img>img,
+    .js .reveal-img .ba-before img {
+        scale: 1;
+        transition: none;
+    }
+
+    .doc-card:nth-child(odd) .doc-sheet,
+    .doc-card:nth-child(even) .doc-sheet {
+        rotate: 0deg;
+    }
+
+    .doc-sheet {
+        box-shadow: 0 10px 24px -16px rgba(22, 32, 90, .35);
+    }
+
+    .step {
+        top: calc(var(--hdr) + 12px + var(--i) * 14px);
+    }
 }
 
 /* ==========================================================================
