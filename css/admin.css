@@ -277,17 +277,12 @@ svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; s
   .panel { padding: 16px; }
 }
 
-/* панель «Сохранить» помещается в экран телефона */
+/* панель «Сохранить»: тонкая одна строка над нижним меню, не закрывает поля */
 @media (max-width: 959px) {
-  .savebar { left: 12px; right: 12px; width: auto; padding: 10px 10px 10px 16px; gap: 10px; transform: translateY(calc(100% + 140px)); }
+  .main { padding-bottom: 180px; }
+  .savebar { left: 12px; right: 12px; width: auto; bottom: calc(86px + env(safe-area-inset-bottom)); padding: 6px 6px 6px 16px; gap: 8px; transform: translateY(calc(100% + 140px)); }
   .savebar.show { transform: none; }
-  .savebar span { flex: 1; min-width: 0; line-height: 1.25; }
-  .savebar > div { flex: none; }
-  .savebar .abtn { padding: 0 14px; }
-}
-@media (max-width: 400px) {
-  .savebar { flex-wrap: wrap; border-radius: 22px; padding: 12px; }
-  .savebar span { flex: 1 1 100%; padding-left: 4px; }
-  .savebar > div { width: 100%; }
-  .savebar > div .abtn { flex: 1; }
+  .savebar span { flex: 1; min-width: 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .savebar > div { flex: none; gap: 4px; }
+  .savebar .abtn { height: 38px; padding: 0 14px; font-size: 13px; }
 }

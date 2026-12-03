@@ -404,8 +404,8 @@ button:hover .roll>span {
     display: inline-block;
     overflow: hidden;
     vertical-align: top;
-    padding: .06em 0 .16em;
-    margin: -.06em 0 -.16em;
+    padding: .06em .12em .16em 0;
+    margin: -.06em -.12em -.16em 0;
 }
 
 .js .wi {
@@ -766,7 +766,7 @@ button:hover .roll>span {
 .hero-chars {
     display: block;
     overflow: hidden;
-    padding: .08em .04em .14em 0;
+    padding: .08em .14em .14em 0;
 }
 
 .hero-chars .ch {
@@ -1233,6 +1233,8 @@ button:hover .roll>span {
     margin: 0 calc(var(--pad) * -1) clamp(24px, 3vw, 40px);
     padding: 0 var(--pad) 4px;
     overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
 }
 
@@ -1434,6 +1436,8 @@ button:hover .roll>span {
     margin: 0 auto;
     padding: 8px var(--pad) 12px;
     overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
 }
@@ -1887,6 +1891,8 @@ button:hover .roll>span {
     margin: 0 auto;
     padding: 0 var(--pad);
     overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
 }
