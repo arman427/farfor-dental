@@ -1069,14 +1069,15 @@ button:hover .roll>span {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 2px;
+    height: 1px;
     z-index: 5;
 }
 
 .hero-progress i {
     display: block;
     height: 100%;
-    background: var(--accent);
+    background: var(--bone);
+    /* opacity: 0.3; */
     transform-origin: left;
     transform: scaleX(0);
 }
@@ -2381,63 +2382,11 @@ button:hover .roll>span {
     background: #fff;
 }
 
-.chips {
-    border: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 22px 0 6px;
-}
-
-.chips legend {
-    width: 100%;
-    margin-bottom: 10px;
-    font-size: 12px;
-    color: var(--on-dark-muted);
-}
-
-.chips label {
-    position: relative;
-    cursor: pointer;
-}
-
-.chips input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.chips span {
-    display: inline-flex;
-    align-items: center;
-    height: 42px;
-    padding: 0 18px;
-    border: 1px solid var(--line-dark);
-    border-radius: 999px;
-    font-size: 14px;
-    transition: background-color .35s, color .35s, border-color .35s;
-}
-
-.chips label:hover span {
-    border-color: var(--on-dark-muted);
-}
-
-.chips input:checked+span {
-    background: var(--on-dark);
-    color: var(--ink);
-    border-color: var(--on-dark);
-}
-
-.chips input:focus-visible+span {
-    outline: 2px solid var(--mint);
-    outline-offset: 3px;
-}
-
 .consent {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin: 24px 0 26px;
+    align-items: center;
+    gap: 8px;
+    margin: 24px 0 40px;
     font-size: 13px;
     line-height: 1.45;
     color: var(--on-dark-muted);
