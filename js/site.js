@@ -422,6 +422,14 @@
     var q = e.target.closest('.faq-q');
     if (!q) return;
     var item = q.parentElement, open = !item.classList.contains('open');
+    if (open) {
+      var openItems = item.parentElement.querySelectorAll('.faq-item.open');
+      for (var i = 0; i < openItems.length; i++) {
+        openItems[i].classList.remove('open');
+        var oq = openItems[i].querySelector('.faq-q');
+        if (oq) oq.setAttribute('aria-expanded', 'false');
+      }
+    }
     item.classList.toggle('open', open);
     q.setAttribute('aria-expanded', String(open));
     // высота страницы меняется — пересчитать лениса и сцены после анимации
