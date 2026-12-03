@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Фарфор — панель клиники</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F2EFE9">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:slnt,wght@-12..0,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Вход -->
+  <section class="login" data-login hidden>
+    <form class="login-card" data-login-form novalidate>
+      <a class="logo" href="index.html">фарфор<sup>°</sup></a>
+      <h1>Вход для персонала</h1>
+      <p class="muted">Заявки, цены и врачи на сайте</p>
+      <label class="inp"><span>Логин</span><input name="login" autocomplete="username" required></label>
+      <label class="inp"><span>Пароль</span><input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="login-err" data-login-err></p>
+      <button class="abtn abtn--ink abtn--block" type="submit">Войти</button>
+      <p class="login-hint">Демо-доступ: <b>admin</b> / <b>farfor</b></p>
+    </form>
+    <a class="login-back" href="index.html">← Вернуться на сайт</a>
+  </section>
+
+  <!-- Панель -->
+  <div class="app" data-app hidden>
+    <aside class="side">
+      <div class="side-top">
+        <a class="logo" href="index.html">фарфор<sup>°</sup></a>
+        <p class="muted">Панель клиники</p>
+      </div>
+      <nav class="side-nav" data-nav>
+        <a href="#requests" data-view-link="requests">
+          <svg viewBox="0 0 24 24"><path d="M4 13h4l2 3h4l2-3h4M5 5h14l1 8v6H4v-6z"/></svg>
+          <span>Заявки</span><b class="badge" data-new-badge hidden>0</b>
+        </a>
+        <a href="#prices" data-view-link="prices">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          <span>Цены</span>
+        </a>
+        <a href="#doctors" data-view-link="doctors">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+          <span>Врачи</span>
+        </a>
+        <a href="#settings" data-view-link="settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+          <span>Настройки</span>
+        </a>
+      </nav>
+      <div class="side-bottom">
+        <a href="index.html" target="_blank" rel="noopener">Открыть сайт <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <button type="button" data-logout>Выйти <svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Заявки -->
+      <section class="view" data-view="requests">
+        <header class="vh">
+          <div><h1>Заявки</h1><p class="muted">С сайта — появляются здесь сразу после отправки формы</p></div>
+          <div class="vh-actions">
+            <button class="abtn abtn--line" type="button" data-seed>Добавить тестовые</button>
+            <button class="abtn abtn--ink" type="button" data-export>Скачать CSV</button>
+          </div>
+        </header>
+        <div class="tiles" data-tiles></div>
+        <div class="toolbar">
+          <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Имя или телефон" data-search></label>
+          <div class="filters" data-filters></div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Дата</th><th>Пациент</th><th>Телефон</th><th>Услуга</th><th>Врач</th><th>Время</th><th>Статус</th><th></th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+          <div class="empty" data-empty hidden>
+            <p class="empty-t">Пока нет заявок</p>
+            <p class="muted">Отправьте форму на сайте или добавьте тестовые заявки — они появятся здесь.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Цены -->
+      <section class="view" data-view="prices" hidden>
+        <header class="vh">
+          <div><h1>Цены</h1><p class="muted">Изменения сразу видны в прайсе и карточках услуг на сайте</p></div>
+          <div class="vh-actions"><button class="abtn abtn--line" type="button" data-reset="categories">Вернуть исходные</button></div>
+        </header>
+        <div class="cats" data-cats></div>
+      </section>
+
+      <!-- Врачи -->
+      <section class="view" data-view="doctors" hidden>
+        <header class="vh">
+          <div><h1>Врачи</h1><p class="muted">Добавляйте врачей и загружайте фото. Скрытые не показываются на сайте и в форме записи</p></div>
+          <div class="vh-actions"><button class="abtn abtn--line" type="button" data-reset="doctors">Вернуть исходные</button></div>
+        </header>
+        <div class="docs" data-docs></div>
+      </section>
+
+      <!-- Настройки -->
+      <section class="view" data-view="settings" hidden>
+        <header class="vh">
+          <div><h1>Настройки</h1><p class="muted">Контакты клиники на сайте</p></div>
+        </header>
+        <form class="panel settings" data-settings></form>
+        <div class="panel danger">
+          <div><p class="panel-t">Сбросить демо-данные</p><p class="muted">Удалит заявки и вернёт исходные цены, врачей и контакты.</p></div>
+          <button class="abtn abtn--danger" type="button" data-reset-all>Сбросить всё</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Панель сохранения -->
+    <div class="savebar" data-savebar>
+      <span>Есть несохранённые изменения</span>
+      <div><button class="abtn abtn--line-light" type="button" data-cancel>Отменить</button><button class="abtn abtn--mint" type="button" data-save>Сохранить</button></div>
+    </div>
+  </div>
+
+  <div class="toasts" data-toasts aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

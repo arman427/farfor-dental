@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Фарфор — стоматология в Волгограде</title>
+    <meta name="description"
+        content="Клиника эстетической стоматологии «Фарфор» в Волгограде: имплантация, виниры, элайнеры, лечение под микроскопом. Бесплатная консультация и смета до начала лечения.">
+    <meta name="theme-color" content="#F2EFE9">
+    <meta property="og:title" content="Фарфор — стоматология в Волгограде">
+    <meta property="og:description" content="Лечим и восстанавливаем улыбку без боли, спешки и неожиданных счетов.">
+    <meta property="og:image" content="img/hero-smile.webp">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:slnt,wght@-12..0,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="preload" as="image" href="img/hero-smile.webp" fetchpriority="high">
+    <link rel="stylesheet" href="css/site.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+    <a class="skip" href="#services">Перейти к услугам</a>
+
+    <!-- Шапка -->
+    <header class="hdr" data-hdr>
+        <a class="logo" href="#top" aria-label="Фарфор — на главную">фарфор<sup>°</sup></a>
+        <nav class="hdr-nav" aria-label="Основное меню">
+            <a href="#services">Услуги и цены</a>
+            <a href="#about">О клинике</a>
+            <a href="#doctors">Врачи</a>
+            <a href="#documents">Документы</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="hdr-right">
+            <a class="hdr-phone" data-tel data-bind="phone" href="tel:+78442505050">+7 (8442) 50-50-50</a>
+            <a class="btn btn--ink btn--sm" href="#appointment" data-magnetic><span class="roll"><span
+                        data-t="Записаться">Записаться</span></span></a>
+            <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"
+                data-burger><span></span><span></span></button>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="menu" id="menu" data-menu>
+        <nav aria-label="Мобильное меню">
+            <a href="#services">Услуги и цены</a>
+            <a href="#about">О клинике</a>
+            <a href="#doctors">Врачи</a>
+            <a href="#documents">Документы</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="menu-foot">
+            <a class="btn btn--accent" href="#appointment">Бесплатная консультация</a>
+            <a class="menu-phone" data-tel data-bind="phone" href="tel:+78442505050">+7 (8442) 50-50-50</a>
+            <p><span data-bind="city">Волгоград</span>, <span data-bind="address">пр. Ленина, 54</span></p>
+        </div>
+    </div>
+
+    <main>
+        <!-- 1. Hero: окно с улыбкой раскрывается на весь экран, вокруг парят карточки услуг -->
+        <section class="hero" id="top" data-hero>
+            <div class="hero-stage" data-hero-stage>
+                <svg class="hero-orbits" data-hero-orbits viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true">
+                    <ellipse cx="720" cy="470" rx="560" ry="190" transform="rotate(-14 720 470)" />
+                    <ellipse cx="720" cy="470" rx="470" ry="300" transform="rotate(22 720 470)" />
+                    <ellipse class="o-dash" cx="720" cy="470" rx="640" ry="330" transform="rotate(-4 720 470)" />
+                    <circle class="o-dot" cx="1262" cy="330" r="5" />
+                    <circle class="o-dot" cx="236" cy="640" r="3.5" />
+                </svg>
+
+                <div class="hero-media" data-hero-media>
+                    <div class="hero-media-in">
+                        <img src="img/hero-smile.webp" alt="Улыбка пациентки крупным планом" data-hero-img
+                            fetchpriority="high">
+                    </div>
+                    <div class="hero-shade" data-hero-shade></div>
+                </div>
+
+                <div class="hero-float" aria-hidden="true">
+                    <div class="hf hf-1" data-hf data-depth="1" data-fly="1,-.6">
+                        <div class="hf-in">
+                            <div class="hf-img"><img src="img/svc-aligners.webp" alt=""></div>
+                            <p class="hf-cap">Элайнеры <b data-price="aligners"></b></p>
+                        </div>
+                    </div>
+                    <div class="hf hf-2" data-hf data-depth="-.8" data-fly="-1,.2">
+                        <div class="hf-in">
+                            <div class="hf-img"><img src="img/svc-implant.webp" alt=""></div>
+                            <p class="hf-cap">Имплантация <b data-price="impl-osstem"></b></p>
+                        </div>
+                    </div>
+                    <div class="hf hf-3" data-hf data-depth=".5" data-fly="-.6,1">
+                        <div class="hf-in">
+                            <div class="hf-img"><img src="img/room-chair.webp" alt=""></div>
+                        </div>
+                    </div>
+                    <div class="hf hf-4" data-hf data-depth="-.4" data-fly=".8,.9">
+                        <div class="hf-in">
+                            <div class="hf-img"><img src="img/svc-hygiene.webp" alt=""></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h1 class="hero-title" aria-label="Стоматология «Фарфор»">
+                    <span class="hero-line hero-line--a" data-hero-a aria-hidden="true"><span
+                            class="hero-chars">Стоматология</span></span>
+                    <span class="hero-line hero-line--b" data-hero-b aria-hidden="true"><span
+                            class="hero-chars">фарфор</span></span>
+                </h1>
+
+                <p class="hero-meta hero-meta--l" data-hero-meta>Клиника эстетической<br>стоматологии в Волгограде</p>
+                <p class="hero-meta hero-meta--r" data-hero-meta>Ежедневно 9:00 — 21:00<br>Консультация бесплатно</p>
+
+                <div class="hero-over" data-hero-over>
+                    <p class="hero-over-lead">Лечим, восстанавливаем и меняем улыбку — без боли, спешки
+                        и&nbsp;неожиданных счетов.</p>
+                    <div class="hero-over-cta">
+                        <a class="btn btn--light" href="#appointment" data-magnetic>
+                            <span class="roll"><span data-t="Записаться на консультацию">Записаться на
+                                    консультацию</span></span>
+                            <span class="btn-arr"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M7 17 17 7M8 7h9v9" />
+                                </svg></span>
+                        </a>
+                        <span>30 минут · осмотр, план лечения и смета</span>
+                    </div>
+                </div>
+                <div class="hero-progress"><i data-hero-progress></i></div>
+            </div>
+        </section>
+
+        <!-- 2. О клинике -->
+        <section class="about dark" id="about">
+            <div class="wrap">
+                <div class="about-head">
+                    <p class="eyebrow">О клинике</p>
+                    <h2 class="h2">Лечим так, как лечили бы <br><em>собственную семью.</em></h2>
+                </div>
+                <div class="about-grid">
+                    <div class="about-l">
+                        <p class="about-lead">В 2014 году «Фарфор» начинался с кабинета на два кресла. Сейчас у нас
+                            шесть кабинетов, свой КТ и 14 врачей.</p>
+                        <p class="about-text">Мы выросли на рекомендациях: половина новых пациентов приходит по совету
+                            друзей и родных. Поэтому лечим только то, что действительно нужно, и не обещаем того,
+                            чего не сможем сделать.</p>
+                        <a class="link-arrow" href="#doctors">Кто будет вас лечить <svg viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" />
+                            </svg></a>
+                    </div>
+                    <ul class="about-cards">
+                        <li>
+                            <span class="about-tag">×25</span>
+                            <h3>Микроскоп в каждом кабинете</h3>
+                            <p>Каналы и реставрации под увеличением — видим трещины и кариес, которые не заметны глазу.</p>
+                        </li>
+                        <li>
+                            <span class="about-tag">5 мин</span>
+                            <h3>КТ за стенкой</h3>
+                            <p>Снимок делаем в соседнем кабинете. Не нужно ехать в диагностический центр и ждать очереди.</p>
+                        </li>
+                        <li>
+                            <span class="about-tag">Седация</span>
+                            <h3>Если очень страшно</h3>
+                            <p>Лечение в полудрёме под контролем анестезиолога. Многие пациенты так решаются на всё сразу.</p>
+                        </li>
+                        <li>
+                            <span class="about-tag">0%</span>
+                            <h3>Рассрочка и вычет</h3>
+                            <p>До 12 месяцев без переплаты и справка, по которой налоговая вернёт 13% от суммы.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="wrap">
+                <dl class="about-stats">
+                    <div><dt>12 лет</dt><dd>помогаем волгоградцам улыбаться</dd></div>
+                    <div><dt>18 400</dt><dd>пациентов доверили нам лечение</dd></div>
+                    <div><dt>25 лет</dt><dd>гарантии на имплантаты Straumann</dd></div>
+                    <div><dt>0 ₽</dt><dd>первая консультация и план лечения</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- 3. Услуги и цены: категория → подуслуги с ценами и фото -->
+        <section class="cat" id="services">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="eyebrow">Услуги и цены</p>
+                        <h2 class="h2" data-split>Всё для улыбки —<br><em>в одной клинике</em></h2>
+                    </div>
+                    <p class="aside" data-reveal>Выберите направление — сразу увидите, что в него входит и сколько
+                        стоит. Цена фиксируется в договоре, есть рассрочка 0% на 12 месяцев.</p>
+                </div>
+
+                <div class="cat-tabs" role="tablist" aria-label="Направления лечения" data-cat-tabs></div>
+
+                <div class="cat-panel" role="tabpanel" data-cat-panel>
+                    <div class="cat-media">
+                        <img alt="" data-cat-img>
+                        <span class="cat-media-tag" data-cat-count></span>
+                    </div>
+                    <div class="cat-info">
+                        <div class="cat-top">
+                            <h3 class="cat-name" data-cat-name></h3>
+                            <p class="cat-desc" data-cat-desc></p>
+                        </div>
+                        <ul class="cat-items" data-cat-items></ul>
+                        <div class="cat-foot">
+                            <a class="btn btn--accent" href="#appointment" data-cat-book data-magnetic><span
+                                    class="roll"><span data-t="Записаться">Записаться</span></span><span
+                                    class="btn-arr"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M7 17 17 7M8 7h9v9" />
+                                    </svg></span></a>
+                            <p>Цены ориентировочные. Точную стоимость врач назовёт после бесплатной диагностики.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. До / после -->
+        <section class="ba dark" id="results">
+            <div class="wrap ba-grid">
+                <div class="ba-text">
+                    <p class="eyebrow">Результат</p>
+                    <h2 class="h2" data-split>Улыбка, которую<br><em>хочется показывать</em></h2>
+                    <p class="lead" data-reveal>Перед лечением показываем будущий результат на цифровом макете. Вы
+                        видите улыбку до того, как мы начнём работать.</p>
+                    <ul class="ba-points" data-reveal>
+                        <li>Отбеливание ZOOM 4 <span>до 8 тонов за 1 час</span></li>
+                        <li>Виниры E.max <span>2 визита</span></li>
+                        <li>Художественная реставрация <span>1 визит</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="ba-compare reveal-img" data-compare data-cursor="Тяните">
+                        <img src="img/smile-side.webp" alt="Улыбка после отбеливания" loading="lazy">
+                        <div class="ba-before"><img src="img/smile-side.webp" alt="Улыбка до отбеливания"
+                                loading="lazy"></div>
+                        <span class="ba-line"></span>
+                        <span class="ba-knob"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m9 6-6 6 6 6M15 6l6 6-6 6" />
+                            </svg></span>
+                        <span class="ba-tag ba-tag--l">До</span><span class="ba-tag ba-tag--r">После</span>
+                        <input class="ba-range" type="range" min="0" max="100" value="50"
+                            aria-label="Сравнить улыбку до и после">
+                    </div>
+                    <p class="ba-cap">Иллюстрация. На сайте клиники — реальные работы, опубликованные с согласия
+                        пациентов.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Этапы: карточки складываются стопкой -->
+        <section class="steps" id="steps">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="eyebrow">Как проходит лечение</p>
+                        <h2 class="h2" data-split>Четыре шага<br><em>без сюрпризов</em></h2>
+                    </div>
+                    <p class="aside" data-reveal>Вы всегда знаете, что будет дальше, сколько это займёт и сколько стоит.
+                    </p>
+                </div>
+                <div class="steps-list">
+                    <article class="step" style="--i:0">
+                        <div class="step-in">
+                            <div class="step-txt">
+                                <span class="step-n">01</span>
+                                <div>
+                                    <h3>Знакомство</h3>
+                                    <p>Врач осматривает, делает снимки и объясняет, что происходит. Без давления
+                                        и навязанных услуг.</p>
+                                </div>
+                                <ul class="step-tags">
+                                    <li>30 минут</li>
+                                    <li>бесплатно</li>
+                                    <li>КТ в клинике</li>
+                                </ul>
+                            </div>
+                            <div class="step-img"><img src="img/step-talk.webp" alt="Врач разговаривает с пациенткой"
+                                    loading="lazy"></div>
+                        </div>
+                    </article>
+                    <article class="step" style="--i:1">
+                        <div class="step-in">
+                            <div class="step-txt">
+                                <span class="step-n">02</span>
+                                <div>
+                                    <h3>План и смета</h3>
+                                    <p>Получаете письменный план: этапы, сроки и цена. Два варианта — оптимальный и
+                                        бюджетный. Цена фиксируется в договоре.</p>
+                                </div>
+                                <ul class="step-tags">
+                                    <li>2 варианта плана</li>
+                                    <li>рассрочка 0%</li>
+                                </ul>
+                            </div>
+                            <div class="step-img"><img src="img/step-tools.webp"
+                                    alt="Стоматологические инструменты в руке врача" loading="lazy"></div>
+                        </div>
+                    </article>
+                    <article class="step" style="--i:2">
+                        <div class="step-in">
+                            <div class="step-txt">
+                                <span class="step-n">03</span>
+                                <div>
+                                    <h3>Лечение без боли</h3>
+                                    <p>Двухэтапная анестезия, микроскоп и седация для тех, кто боится. Музыка или сериал
+                                        во время приёма — на ваш выбор.</p>
+                                </div>
+                                <ul class="step-tags">
+                                    <li>седация</li>
+                                    <li>микроскоп Zeiss</li>
+                                </ul>
+                            </div>
+                            <div class="step-img"><img src="img/step-mirror.webp"
+                                    alt="Стоматологическое зеркало на фоне кресла" loading="lazy"></div>
+                        </div>
+                    </article>
+                    <article class="step" style="--i:3">
+                        <div class="step-in">
+                            <div class="step-txt">
+                                <span class="step-n">04</span>
+                                <div>
+                                    <h3>Гарантия и забота</h3>
+                                    <p>На следующий день позвоним узнать, как вы. Напомним о гигиене через полгода.
+                                        Гарантия — до 25 лет.</p>
+                                </div>
+                                <ul class="step-tags">
+                                    <li>гарантия в договоре</li>
+                                    <li>напоминания</li>
+                                </ul>
+                            </div>
+                            <div class="step-img"><img src="img/dark-smile.webp" alt="Улыбающаяся девушка"
+                                    loading="lazy"></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Врачи -->
+        <section class="doctors" id="doctors">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="eyebrow">Врачи</p>
+                        <h2 class="h2" data-split>Внимательные люди.<br><em>Точная работа.</em></h2>
+                    </div>
+                    <p class="aside" data-reveal>У каждого пациента — свой врач-куратор. Он ведёт лечение от
+                        консультации до результата и всегда на связи.</p>
+                </div>
+            </div>
+            <div class="dr-grid" data-doctors></div>
+        </section>
+
+        <!-- 7. Документы -->
+        <section class="docs" id="documents">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="eyebrow">Лицензия и документы</p>
+                        <h2 class="h2" data-split>Квалификация —<br><em>на бумаге</em></h2>
+                    </div>
+                    <p class="aside" data-reveal>Лицензия клиники, дипломы и сертификаты врачей. Оригиналы можно
+                        посмотреть на ресепшене.</p>
+                </div>
+            </div>
+            <div class="doc-grid">
+                <figure class="doc-card">
+                    <div class="doc-sheet">
+                        <span class="doc-sample">образец</span>
+                        <p class="doc-kind">Лицензия</p>
+                        <p class="doc-title">№ ЛО-34-01-000000</p>
+                        <p class="doc-sub">на медицинскую деятельность</p>
+                        <div class="doc-foot">
+                            <svg class="doc-sign" viewBox="0 0 120 40" aria-hidden="true">
+                                <path d="M4 30c8-2 12-20 18-20s-2 22 6 22 10-24 16-24-1 18 5 18 8-10 14-10 4 8 10 8 14-6 20-10 12-2 20-4" />
+                            </svg>
+                            <svg class="doc-seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal" /></svg>
+                        </div>
+                    </div>
+                    <figcaption><b>Лицензия</b>на медицинскую деятельность</figcaption>
+                </figure>
+                <figure class="doc-card">
+                    <div class="doc-sheet">
+                        <span class="doc-sample">образец</span>
+                        <p class="doc-kind">Диплом</p>
+                        <p class="doc-title">Врач-стоматолог</p>
+                        <p class="doc-sub">общей практики</p>
+                        <div class="doc-foot">
+                            <svg class="doc-sign" viewBox="0 0 120 40" aria-hidden="true">
+                                <path d="M4 30c8-2 12-20 18-20s-2 22 6 22 10-24 16-24-1 18 5 18 8-10 14-10 4 8 10 8 14-6 20-10 12-2 20-4" />
+                            </svg>
+                            <svg class="doc-seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal" /></svg>
+                        </div>
+                    </div>
+                    <figcaption><b>Дипломы врачей</b>базовое медицинское образование</figcaption>
+                </figure>
+                <figure class="doc-card">
+                    <div class="doc-sheet">
+                        <span class="doc-sample">образец</span>
+                        <p class="doc-kind">Сертификат</p>
+                        <p class="doc-title">Дентальная имплантология</p>
+                        <p class="doc-sub">144 академических часа</p>
+                        <div class="doc-foot">
+                            <svg class="doc-sign" viewBox="0 0 120 40" aria-hidden="true">
+                                <path d="M4 30c8-2 12-20 18-20s-2 22 6 22 10-24 16-24-1 18 5 18 8-10 14-10 4 8 10 8 14-6 20-10 12-2 20-4" />
+                            </svg>
+                            <svg class="doc-seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal" /></svg>
+                        </div>
+                    </div>
+                    <figcaption><b>Сертификаты</b>курсы и повышение квалификации</figcaption>
+                </figure>
+                <figure class="doc-card">
+                    <div class="doc-sheet">
+                        <span class="doc-sample">образец</span>
+                        <p class="doc-kind">Благодарность</p>
+                        <p class="doc-title">За заботу о пациентах</p>
+                        <p class="doc-sub">Волгоград · 2025</p>
+                        <div class="doc-foot">
+                            <svg class="doc-sign" viewBox="0 0 120 40" aria-hidden="true">
+                                <path d="M4 30c8-2 12-20 18-20s-2 22 6 22 10-24 16-24-1 18 5 18 8-10 14-10 4 8 10 8 14-6 20-10 12-2 20-4" />
+                            </svg>
+                            <svg class="doc-seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal" /></svg>
+                        </div>
+                    </div>
+                    <figcaption><b>Награды</b>профессиональное признание</figcaption>
+                </figure>
+            </div>
+            <p class="wrap doc-note">Пока здесь образцы — на сайте клиники будут сканы настоящих документов.</p>
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+                <symbol id="seal" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                    <defs><path id="seal-arc" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" /></defs>
+                    <circle cx="50" cy="50" r="47" stroke-width="1.6" />
+                    <circle cx="50" cy="50" r="28" stroke-width="1" />
+                    <text fill="currentColor" stroke="none" font-size="9.4" letter-spacing=".6"><textPath href="#seal-arc">СТОМАТОЛОГИЯ ФАРФОР · ВОЛГОГРАД ·</textPath></text>
+                    <text fill="currentColor" stroke="none" font-size="24" x="50" y="58" text-anchor="middle">ф°</text>
+                </symbol>
+            </svg>
+        </section>
+
+        <!-- 8. Пространство: параллакс -->
+        <section class="space">
+            <div class="wrap space-grid">
+                <h2 class="space-title" data-split>Пространство,<br><em>где не страшно</em></h2>
+                <figure class="sp sp-1 reveal-img" data-speed="-0.08"><img src="img/room-modern.webp"
+                        alt="Светлый кабинет клиники" loading="lazy"></figure>
+                <figure class="sp sp-2 reveal-img" data-speed="0.1"><img src="img/room-chair.webp"
+                        alt="Стоматологическое кресло" loading="lazy"></figure>
+                <p class="space-text" data-reveal>Тихие кабинеты, мягкий свет и никакого больничного запаха. Пока ждёте
+                    — кофе, плед и вай-фай. Ждать дольше 10 минут у нас почти не приходится.</p>
+                <figure class="sp sp-3 reveal-img" data-speed="-0.14"><img src="img/room-waiting.webp"
+                        alt="Зона ожидания" loading="lazy"></figure>
+            </div>
+        </section>
+
+        <!-- 9. FAQ -->
+        <section class="faq" id="faq">
+            <div class="wrap faq-grid">
+                <div>
+                    <p class="eyebrow">Вопросы</p>
+                    <h2 class="h2" data-split>Спрашивают<br><em>перед первым визитом</em></h2>
+                    <div class="faq-help" data-reveal>
+                        <p>Не нашли ответ? Напишите или позвоните — администратор ответит за 15 минут.</p>
+                        <div class="faq-help-row">
+                            <a class="btn btn--ink btn--sm" data-tg href="#" target="_blank" rel="noopener">Написать в
+                                Telegram</a>
+                            <a class="btn btn--line-ink btn--sm" data-tel href="tel:+78442505050">Позвонить</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-list" data-faq>
+                    <div class="faq-item open">
+                        <button class="faq-q" type="button" aria-expanded="true">Будет больно?<span class="pm"
+                                aria-hidden="true"></span></button>
+                        <div class="faq-a">
+                            <div>
+                                <p>Нет. Обезболиваем в два этапа: сначала гель, потом укол, который вы почти не
+                                    почувствуете. Если тревожно — предложим лечение под седацией: вы расслаблены,
+                                    но в сознании.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" type="button" aria-expanded="false">Сколько стоит первая
+                            консультация?<span class="pm" aria-hidden="true"></span></button>
+                        <div class="faq-a">
+                            <div>
+                                <p>Бесплатно. За 30 минут врач осмотрит зубы, при необходимости сделает снимок и
+                                    предложит план лечения с ценами. Решение вы принимаете дома, без спешки.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" type="button" aria-expanded="false">Можно платить частями?<span class="pm"
+                                aria-hidden="true"></span></button>
+                        <div class="faq-a">
+                            <div>
+                                <p>Да, есть рассрочка 0% до 12 месяцев без переплаты. Оформление занимает 10 минут прямо
+                                    в клинике.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" type="button" aria-expanded="false">Какая гарантия?<span class="pm"
+                                aria-hidden="true"></span></button>
+                        <div class="faq-a">
+                            <div>
+                                <p>На пломбы и реставрации — 2 года, на коронки и виниры — 5 лет, на имплантаты
+                                    Straumann — до 25 лет от производителя. Всё прописано в договоре.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" type="button" aria-expanded="false">Поможете с налоговым вычетом?<span
+                                class="pm" aria-hidden="true"></span></button>
+                        <div class="faq-a">
+                            <div>
+                                <p>Да. Подготовим справку об оплате и копию лицензии — по ним можно вернуть 13% от
+                                    стоимости лечения.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" type="button" aria-expanded="false">Лечите детей?<span class="pm"
+                                aria-hidden="true"></span></button>
+                        <div class="faq-a">
+                            <div>
+                                <p>Принимаем детей с 6 лет: гигиена, лечение кариеса, герметизация фиссур. Первый визит
+                                    — знакомство с врачом и кабинетом, без лечения.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Запись -->
+        <section class="cta dark" id="appointment">
+            <div class="wrap cta-grid">
+                <div class="cta-left">
+                    <p class="eyebrow">Запись</p>
+                    <h2 class="cta-title" data-split>Первый шаг —<br><em>просто поговорить</em></h2>
+                    <p class="lead" data-reveal>Оставьте телефон — администратор перезвонит за 15 минут в рабочее время,
+                        ответит на вопросы и подберёт удобное время.</p>
+                    <div class="cta-alt" data-reveal>
+                        <a class="btn btn--line" data-tg href="#" target="_blank" rel="noopener">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m21 4-3 16-6-5-3 3v-4l9-8-11 7-4-2z" />
+                            </svg>
+                            Записаться в Telegram
+                        </a>
+                        <a class="btn btn--line" data-tel href="tel:+78442505050">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+                            </svg>
+                            <span data-bind="phone">+7 (8442) 50-50-50</span>
+                        </a>
+                    </div>
+                </div>
+
+                <form class="form" data-form novalidate>
+                    <p class="form-title">Заявка на консультацию</p>
+                    <div class="field">
+                        <input id="f-name" name="name" type="text" autocomplete="name" placeholder=" " required>
+                        <label for="f-name">Как к вам обращаться</label>
+                        <span class="field-err" data-err="name"></span>
+                    </div>
+                    <div class="field">
+                        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" "
+                            required>
+                        <label for="f-phone">Телефон</label>
+                        <span class="field-err" data-err="phone"></span>
+                    </div>
+                    <div class="sel-row">
+                        <label class="sel"><span>Что беспокоит</span><select name="service"
+                                data-sel-service></select></label>
+                        <label class="sel"><span>Врач</span><select name="doctor" data-sel-doctor></select></label>
+                    </div>
+                    <fieldset class="chips">
+                        <legend>Удобное время</legend>
+                        <label><input type="radio" name="time" value="Утро" checked><span>Утро</span></label>
+                        <label><input type="radio" name="time" value="День"><span>День</span></label>
+                        <label><input type="radio" name="time" value="Вечер"><span>Вечер</span></label>
+                        <label><input type="radio" name="time" value="Как можно скорее"><span>Как можно
+                                скорее</span></label>
+                    </fieldset>
+                    <label class="consent">
+                        <input type="checkbox" name="consent">
+                        <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <path d="m5 12 5 5 9-10" />
+                            </svg></span>
+                        <span>Согласен на обработку персональных данных для связи по заявке</span>
+                    </label>
+                    <span class="field-err field-err--consent" data-err="consent"></span>
+                    <button class="btn btn--accent btn--block" type="submit">
+                        <span class="roll"><span data-t="Отправить заявку">Отправить заявку</span></span>
+                        <span class="btn-arr"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" />
+                            </svg></span>
+                    </button>
+                    <div class="form-ok" aria-live="polite">
+                        <svg class="ok-ico" viewBox="0 0 52 52" aria-hidden="true">
+                            <circle cx="26" cy="26" r="24" />
+                            <path d="m15 27 7 7 15-16" />
+                        </svg>
+                        <p class="form-ok-title">Заявка принята</p>
+                        <p data-ok-text>Перезвоним в течение 15 минут в рабочее время.</p>
+                        <button class="btn btn--line btn--sm" type="button" data-form-again>Отправить ещё одну</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 11. Контакты -->
+        <section class="contacts" id="contacts">
+            <div class="wrap ct-grid">
+                <div class="ct-info">
+                    <p class="eyebrow">Контакты</p>
+                    <p class="ct-addr" data-reveal><span data-bind="city">Волгоград</span>,<br><span
+                            data-bind="address">пр. Ленина, 54</span></p>
+                    <p class="ct-note" data-bind="addressNote">вход со двора, 2 этаж · бесплатная парковка</p>
+                    <dl class="ct-rows" data-hours></dl>
+                    <div class="ct-links">
+                        <a class="link-arrow" data-tel href="tel:+78442505050"><span data-bind="phone">+7 (8442)
+                                50-50-50</span> <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" />
+                            </svg></a>
+                        <a class="link-arrow" data-map-link href="#" target="_blank" rel="noopener">Построить маршрут
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" />
+                            </svg></a>
+                    </div>
+                </div>
+                <div class="ct-map reveal-img" data-map>
+                    <div class="ct-map-ph">Загружаем карту…</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="ftr dark">
+        <div class="wrap">
+            <div class="ftr-top">
+                <div class="ftr-lead">
+                    <p>Стоматология<br>для всей семьи</p>
+                    <a class="btn btn--accent btn--sm" href="#appointment">Записаться</a>
+                </div>
+                <div>
+                    <p class="ftr-h">Разделы</p>
+                    <nav class="ftr-links"><a href="#services">Услуги и цены</a><a href="#about">О клинике</a><a
+                            href="#doctors">Врачи</a><a href="#documents">Документы</a><a href="#faq">Вопросы</a></nav>
+                </div>
+                <div>
+                    <p class="ftr-h">Контакты</p>
+                    <div class="ftr-links"><a data-tel data-bind="phone" href="tel:+78442505050">+7 (8442)
+                            50-50-50</a><a data-tg href="#" target="_blank" rel="noopener">Telegram</a><a
+                            href="#contacts"><span data-bind="address">пр. Ленина, 54</span></a></div>
+                </div>
+                <div>
+                    <p class="ftr-h">Клиника</p>
+                    <div class="ftr-links"><a href="admin.html">Вход для персонала</a><a href="#top" data-to-top>Наверх
+                            ↑</a></div>
+                </div>
+            </div>
+            <p class="ftr-word" aria-hidden="true" data-ftr-word>фарфор°</p>
+            <p class="ftr-warn">Имеются противопоказания. Необходима консультация специалиста.</p>
+            <div class="ftr-legal">
+                <span>© 2026 Стоматология «Фарфор» · Лицензия ЛО-34-01-000000</span>
+                <span>Демонстрационный сайт: клиника, врачи и цены вымышлены. Фото — Unsplash.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Плавающая панель записи на телефоне -->
+    <div class="mbar" data-mbar>
+        <a class="btn btn--accent" href="#appointment">Записаться бесплатно</a>
+        <a class="btn mbar-call" data-tel href="tel:+78442505050" aria-label="Позвонить"><svg class="ico"
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+            </svg></a>
+    </div>
+
+    <div class="cursor" data-cursor-el aria-hidden="true"><span data-cursor-text></span></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/site.js" defer></script>
+</body>
+
+</html>
