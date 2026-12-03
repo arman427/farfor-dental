@@ -281,8 +281,7 @@
         '<label class="inp"><span>Специализация</span><input data-k="role" value="' + esc(d.role) + '" placeholder="Например, терапевт"></label>' +
         '<div class="doc-row"><label class="inp"><span>Стаж, лет</span><input data-k="exp" type="number" min="0" max="60" value="' + (+d.exp) + '"></label>' +
         '<label class="switch"><input type="checkbox" data-k="visible"' + (d.visible === false ? '' : ' checked') + '><i></i>На сайте</label></div></div>';
-    }).join('') +
-      '<button class="doc-add" type="button" data-add-doc><span><b>+</b><br>Добавить врача</span></button>';
+    }).join('');
   }
   var docsEl = $('[data-docs]');
   docsEl.addEventListener('input', function (e) {
@@ -293,14 +292,16 @@
     else d[t.dataset.k] = t.value;
     markDirty();
   });
+  $('[data-add-doc]').addEventListener('click', function () {
+    if (!draft) draft = S.doctors();
+    draft.push({ id: 'd' + Date.now().toString(36), name: '', role: '', exp: 0, img: '', visible: true });
+    renderDoctors(); markDirty();
+    var names = $$('[data-k="name"]', docsEl);
+    var last = names[names.length - 1];
+    last.focus({ preventScroll: true });
+    last.closest('.doc').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   docsEl.addEventListener('click', function (e) {
-    if (e.target.closest('[data-add-doc]')) {
-      draft.push({ id: 'd' + Date.now().toString(36), name: '', role: '', exp: 0, img: '', visible: true });
-      renderDoctors(); markDirty();
-      var names = $$('[data-k="name"]', docsEl);
-      names[names.length - 1].focus();
-      return;
-    }
     var del = e.target.closest('[data-del-doc]');
     if (del) {
       var i = +del.closest('[data-di]').dataset.di;
