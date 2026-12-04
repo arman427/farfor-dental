@@ -39,6 +39,12 @@
         return '<div><dt>' + esc(h[0]) + '</dt><dd>' + esc(h[1]) + '</dd></div>';
       }).join('');
     }
+    // строка в шапке экрана: если время одинаковое во всех строках графика — «Ежедневно …», иначе первая строка с подписью
+    var heroHours = $('[data-hero-hours]');
+    if (heroHours && s.hours && s.hours.length) {
+      var same = s.hours.every(function (h) { return h[1] === s.hours[0][1]; });
+      heroHours.textContent = same && s.hours.length > 1 ? 'Ежедневно ' + s.hours[0][1] : s.hours[0][0] + ' ' + s.hours[0][1];
+    }
     $$('[data-map-link]').forEach(function (mapLink) { mapLink.href = 'https://yandex.ru/maps/?rtext=~' + s.lat + ',' + s.lon + '&rtt=auto'; });
   }
 
